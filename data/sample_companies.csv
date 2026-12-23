@@ -1,0 +1,15 @@
+company_name,domain,industry,description,country,employee_count,evidence_url,evidence_text,evidence_type,evidence_date,provenance
+Northstar Cloud,northstar.example,B2B SaaS,Fictional cloud workflow company used for demonstration.,Germany,120,,"Illustrative job post: Northstar Cloud is hiring a Security Engineer to own our information security programme.",job_posting,2026-11-18,illustrative_sample
+Northstar Cloud,https://www.northstar.example/about,,,,,,"Illustrative announcement: we are launching a plan built for enterprise customers.",press_release,2026-12-02,illustrative_sample
+Northstar Cloud,northstar.example,,,,,,"Illustrative blog post: we are preparing for ISO 27001 and SOC 2 audit readiness.",company_blog,2026-10-27,illustrative_sample
+Northstar Cloud,northstar.example,,,,,,"Illustrative news item: Northstar Cloud is expanding into Europe after a Series A funding round.",news,2026-09-30,illustrative_sample
+BluePeak Analytics,bluepeak.example,Data analytics,Fictional analytics vendor.,Netherlands,65,,"Illustrative trust page text: we are working towards ISO 27001 certification.",trust_page,2026-11-05,illustrative_sample
+BluePeak Analytics,bluepeak.example,,,,,,"Illustrative job post: seeking a GRC specialist to run our compliance programme.",job_posting,2026-12-10,illustrative_sample
+BluePeak Analytics,bluepeak.example,,,,,,"Illustrative press text: BluePeak announces its EU launch.",press_release,2026-10-14,illustrative_sample
+OrbitStack,orbitstack.example,Developer tools,Fictional infrastructure tooling company.,United Kingdom,40,,"Illustrative news item: OrbitStack raised capital in a Series B funding round.",news,2026-11-21,illustrative_sample
+Cedar Metrics,cedarmetrics.example,Fintech,Fictional reporting software company.,Austria,210,,"Illustrative press text: Cedar Metrics is signing large enterprise contracts and planning international expansion.",press_release,2026-10-08,illustrative_sample
+Lumen Forge,lumenforge.example,Manufacturing software,Fictional company with a compliance snippet.,Germany,95,,"Illustrative trust page text: customers ask us about TISAX and GDPR.",trust_page,2026-08-19,illustrative_sample
+Harbor Loop,harborloop.example,Logistics,Fictional company with no detectable signals.,Belgium,30,,"Illustrative blog post: our team enjoyed the annual summer offsite.",company_blog,2026-09-12,illustrative_sample
+Oldfield Systems,oldfield.example,IT services,Fictional company whose evidence is old.,France,150,,"Illustrative news item from an earlier year: Oldfield Systems was hiring a privacy officer.",news,2024-03-04,illustrative_sample
+Vague Harbor,vagueharbor.example,Consumer apps,Fictional company with thin and conflicting evidence.,Spain,12,,"Illustrative forum-style note: someone said the company might care about security; another said it has no such plans.",other,,illustrative_sample
+Quietfield Labs,quietfield.example,Biotech,Fictional company with no evidence at all.,Switzerland,18,,,,,illustrative_sample
