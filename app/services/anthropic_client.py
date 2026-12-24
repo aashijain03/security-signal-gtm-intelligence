@@ -6,6 +6,7 @@ with exponential backoff and jitter, bounded by ANTHROPIC_MAX_RETRIES. Permanent
 """
 import json
 import logging
+import re
 
 import anthropic
 from pydantic import ValidationError
@@ -55,6 +56,15 @@ class OutputValidationError(ResearchError):
     """The model answered, but the answer is unusable. Worth another attempt."""
 
 
+def _api_reason(exc: anthropic.APIStatusError) -> str:
+    """The API's own explanation, e.g. a low credit balance, with anything key-like hidden."""
+    error = exc.body.get("error") if isinstance(exc.body, dict) else None
+    message = error.get("message") if isinstance(error, dict) else None
+    if not isinstance(message, str):
+        return ""
+    return re.sub(r"sk-ant-[\w-]+", "[key hidden]", message)[:300]
+
+
 def build_client(settings: Settings) -> anthropic.Anthropic:
     return anthropic.Anthropic(
         # Falls back to the SDK's own credential lookup when the key is not set here.
@@ -100,8 +110,13 @@ def request_research(
     except anthropic.APIConnectionError:
         raise ResearchError("Could not connect to the Anthropic API.") from None
     except anthropic.APIStatusError as exc:
-        logger.warning("Anthropic API error %s request_id=%s", exc.status_code, exc.request_id)
-        raise ResearchError(f"Anthropic API error (HTTP {exc.status_code}).") from None
+        reason = _api_reason(exc)
+        logger.warning(
+            "Anthropic API error %s request_id=%s: %s", exc.status_code, exc.request_id, reason
+        )
+        # For rejected requests the reason is what the user needs in order to fix it.
+        detail = f" {reason}" if exc.status_code in (400, 402) and reason else ""
+        raise ResearchError(f"Anthropic API error (HTTP {exc.status_code}).{detail}") from None
     except anthropic.AnthropicError as exc:
         logger.warning("Anthropic SDK error: %s", type(exc).__name__)
         raise ResearchError("Anthropic client error. Check credentials and configuration.") from None

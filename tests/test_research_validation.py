@@ -47,7 +47,7 @@ def message(text, stop_reason="end_turn"):
     }
 
 
-ERROR = {"type": "error", "error": {"type": "x", "message": "secret internal detail"}}
+ERROR = {"type": "error", "error": {"type": "x", "message": "reason from the API"}}
 
 
 def valid_output(account) -> str:
@@ -133,15 +133,15 @@ def test_transient_error_then_success(db, live):
     assert len(calls) == 2
 
 
-@pytest.mark.parametrize("status", [400, 401])
-def test_permanent_errors_are_not_retried_and_data_survives(db, live, status, caplog):
+@pytest.mark.parametrize(("status", "reason_shown"), [(400, True), (401, False)])
+def test_permanent_errors_are_not_retried_and_data_survives(db, live, status, reason_shown, caplog):
     account = make_account(db)
     client, calls = fake_client((status, ERROR))
     with caplog.at_level(logging.DEBUG, logger="app"):
         out = run_research(db, account, client)
     assert len(calls) == 1
     assert out.status == "failed"
-    assert "secret internal detail" not in out.error_message
+    assert ("reason from the API" in out.error_message) is reason_shown
     assert "sk-test" not in out.error_message + caplog.text
     assert db.query(Evidence).count() == 1 and account.priority_score == 25
     assert db.query(ResearchRun).one().status == "failed"
@@ -160,6 +160,15 @@ def test_only_the_missing_credentials_type_error_is_reported_as_such(db, live, r
     stub = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=parse)))
     out = run_research(db, make_account(db), stub)
     assert out.status == "failed" and shown in out.error_message
+
+
+def test_rejection_reason_is_shown_with_keys_hidden(db, live):
+    reason = "Your credit balance is too low. Key sk-ant-usr01-abc_DEF"
+    body = {"type": "error", "error": {"type": "invalid_request_error", "message": reason}}
+    client, _ = fake_client((400, body))
+    out = run_research(db, make_account(db), client)
+    assert "credit balance is too low" in out.error_message
+    assert "sk-ant" not in out.error_message
 
 
 def test_no_evidence_gives_insufficient_evidence(db):

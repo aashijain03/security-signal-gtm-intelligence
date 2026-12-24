@@ -191,7 +191,7 @@ def show_research(account) -> None:
     if attempt and attempt.status == "failed":
         st.error(
             "Research failed. Your account data has been preserved. Check the error and retry. "
-            f"({attempt.error_message})"
+            f"({md(attempt.error_message)})"
         )
     elif attempt and attempt.status == "insufficient_evidence":
         st.info("Insufficient evidence: add evidence before generating research.")

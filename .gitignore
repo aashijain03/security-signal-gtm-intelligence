@@ -7,3 +7,7 @@ __pycache__/
 *.db-journal
 .streamlit/secrets.toml
 .DS_Store
+
+# Links into .venv that Streamlit creates on this machine
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
